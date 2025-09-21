@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tic-Tac-Toe - CODE CRAFT Task 03</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f1f1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      flex-direction: column;
+      color: #333;
+    }
+    h1 {
+      margin-bottom: 1rem;
+    }
+
+    #game {
+      display: grid;
+      grid-template-columns: repeat(3, 100px);
+      gap: 10px;
+      margin-bottom: 1rem;
+    }
+
+    .cell {
+      width: 100px;
+      height: 100px;
+      background: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 3rem;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+      user-select: none;
+      transition: background-color 0.3s ease;
+    }
+    .cell:hover:not(.disabled) {
+      background-color: #e0e0e0;
+    }
+    .cell.disabled {
+      cursor: default;
+      color: #888;
+    }
+
+    #status {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      min-height: 1.5em;
+    }
+
+    #resetBtn {
+      padding: 0.7rem 1.5rem;
+      font-size: 1.1rem;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,123,255,0.5);
+      transition: background-color 0.3s ease;
+    }
+    #resetBtn:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Tic-Tac-Toe</h1>
+
+  <div id="status"></div>
+
+  <div id="game">
+    <div class="cell" data-cell-index="0"></div>
+    <div class="cell" data-cell-index="1"></div>
+    <div class="cell" data-cell-index="2"></div>
+    <div class="cell" data-cell-index="3"></div>
+    <div class="cell" data-cell-index="4"></div>
+    <div class="cell" data-cell-index="5"></div>
+    <div class="cell" data-cell-index="6"></div>
+    <div class="cell" data-cell-index="7"></div>
+    <div class="cell" data-cell-index="8"></div>
+  </div>
+
+  <button id="resetBtn">Restart Game</button>
+
+  <script>
+    const cells = document.querySelectorAll('.cell');
+    const statusDiv = document.getElementById('status');
+    const resetBtn = document.getElementById('resetBtn');
+
+    let board = ["", "", "", "", "", "", "", "", ""];
+    let currentPlayer = "X";
+    let gameActive = true;
+
+    const winningConditions = [
+      [0,1,2], [3,4,5], [6,7,8], // rows
+      [0,3,6], [1,4,7], [2,5,8], // columns
+      [0,4,8], [2,4,6]           // diagonals
+    ];
+
+    function handleCellClick(e) {
+      const index = e.target.getAttribute('data-cell-index');
+      if (board[index] !== "" || !gameActive) return;
+
+      board[index] = currentPlayer;
+      e.target.textContent = currentPlayer;
+      e.target.classList.add('disabled');
+
+      if (checkWin()) {
+        statusDiv.textContent = `Player ${currentPlayer} Wins! 🎉`;
+        gameActive = false;
+        highlightWinningCells();
+        return;
+      }
+
+      if (checkDraw()) {
+        statusDiv.textContent = "It's a Draw!";
+        gameActive = false;
+        return;
+      }
+
+      currentPlayer = currentPlayer === "X" ? "O" : "X";
+      statusDiv.textContent = `Player ${currentPlayer}'s Turn`;
+    }
+
+    function checkWin() {
+      return winningConditions.some(condition => {
+        return condition.every(index => board[index] === currentPlayer);
+      });
+    }
+
+    function highlightWinningCells() {
+      winningConditions.forEach(condition => {
+        if (condition.every(index => board[index] === currentPlayer)) {
+          condition.forEach(index => {
+            cells[index].style.backgroundColor = "#90ee90";
+          });
+        }
+      });
+    }
+
+    function checkDraw() {
+      return board.every(cell => cell !== "");
+    }
+
+    function resetGame() {
+      board.fill("");
+      cells.forEach(cell => {
+        cell.textContent = "";
+        cell.classList.remove('disabled');
+        cell.style.backgroundColor = "white";
+      });
+      currentPlayer = "X";
+      statusDiv.textContent = `Player ${currentPlayer}'s Turn`;
+      gameActive = true;
+    }
+
+    cells.forEach(cell => cell.addEventListener('click', handleCellClick));
+    resetBtn.addEventListener('click', resetGame);
+
+    // Initialize status on page load
+    statusDiv.textContent = `Player ${currentPlayer}'s Turn`;
+  </script>
+
+</body>
+</html>

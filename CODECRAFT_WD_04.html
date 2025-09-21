@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fernando Liazar Luemba Salvador - Portfolio</title>
+  <style>
+    /* Reset & base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      background: #f9f9f9;
+      color: #333;
+    }
+    a {
+      color: #0066cc;
+      text-decoration: none;
+    }
+    a:hover, a:focus {
+      text-decoration: underline;
+    }
+
+    header {
+      background: #004080;
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    header img {
+      width: 140px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid white;
+      margin-bottom: 1rem;
+    }
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.4rem;
+    }
+    header p {
+      font-size: 1.2rem;
+      font-weight: 300;
+    }
+
+    nav {
+      background: #0073e6;
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      padding: 0.75rem 0;
+      font-weight: 600;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav a {
+      color: white;
+      font-size: 1.1rem;
+      padding: 0.25rem 6px;
+    }
+    nav a:hover,
+    nav a:focus {
+      background: #005bb5;
+      border-radius: 3px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    h2 {
+      border-bottom: 2px solid #0073e6;
+      padding-bottom: 0.3rem;
+      margin-bottom: 1rem;
+      color: #004080;
+    }
+
+    section {
+      margin-bottom: 2rem;
+      background: white;
+      padding: 1.8rem 2rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgb(0 0 0 / 0.1);
+    }
+
+    .profile-info p, .skills-list li {
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+    }
+
+    .contact-list,
+    .skills-list,
+    .experience-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .contact-list li a {
+      font-weight: 600;
+    }
+
+    .skills-list li {
+      background: #e6f0ff;
+      margin: 0.3rem 0;
+      padding: 0.4rem 0.6rem;
+      border-radius: 4px;
+      display: inline-block;
+      margin-right: 0.5rem;
+    }
+
+    .experience-item + .experience-item {
+      margin-top: 1rem;
+    }
+    .job-title {
+      font-weight: 700;
+      color: #0066cc;
+    }
+    .company-location {
+      font-style: italic;
+      color: #444;
+      margin-bottom: 0.3rem;
+      font-size: 0.9rem;
+    }
+    .job-dates {
+      font-size: 0.85rem;
+      color: #666;
+      margin-bottom: 0.5rem;
+    }
+    .job-description {
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem 0;
+      font-size: 0.9rem;
+      color: #666;
+      border-top: 1px solid #ddd;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        flex-wrap: wrap;
+      }
+      header h1 {
+        font-size: 1.9rem;
+      }
+      header p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <img src="https://avatars.githubusercontent.com/u/000000?v=4" alt="Fernando Salvador Photo" />
+  <h1>Fernando Liazar Luemba Salvador</h1>
+  <p>Técnico Multidisciplinar em Mecatrônica, Eletrônica, Programação & IA</p>
+</header>
+
+<nav>
+  <a href="#about">Sobre Mim</a>
+  <a href="#skills">Habilidades</a>
+  <a href="#experience">Experiência</a>
+  <a href="#contact">Contato</a>
+</nav>
+
+<main class="container">
+
+  <section id="about">
+    <h2>Sobre Mim</h2>
+    <p>Sou um técnico multidisciplinar com mais de 5 anos de experiência em automação industrial, manutenção eletromecânica, programação e inteligência artificial. Apaixonado por tecnologia de ponta e soluções sustentáveis, busco aplicar meus conhecimentos para inovar e aprimorar processos empresariais.</p>
+    <p>Formado em Eletrônica e Telecomunicações com habilidades técnicas em programação (Python, C, Java), bancos de dados e controle numérico, possuo experiência significativa em diversos setores incluindo ações remotas em Finanças Comerciais, Marketing Digital e Consultoria.</p>
+  </section>
+
+  <section id="skills">
+    <h2>Habilidades Técnicas</h2>
+    <ul class="skills-list">
+      <li>Mecânica e Eletrônica Industrial</li>
+      <li>Automação e CLPs (Programmable Logic Controllers)</li>
+      <li>Programação: Python, C, Java, HTML, CSS, PHP, SQL</li>
+      <li>Modelagem e Administração de Bancos de Dados SQL</li>
+      <li>Redes de Comunicação & Telecomunicações</li>
+      <li>Inteligência Artificial e Machine Learning</li>
+      <li>Manutenção e Diagnóstico Eletromecânico</li>
+      <li>Marketing Digital, SEO e CRM</li>
+      <li>Comunicação Multicultural (Português, Inglês, Espanhol)</li>
+    </ul>
+  </section>
+
+  <section id="experience">
+    <h2>Experiência Profissional</h2>
+    <div class="experience-item">
+      <p class="job-title">Parceiro de Negócios para Aquisição de Talentos - Flowmingo AI</p>
+      <p class="company-location">Remoto, Vietnã | Julho 2025 – Atual</p>
+      <p class="job-dates">Promoção da plataforma de entrevistas com IA, engajamento de clientes e campanhas de marketing digital com SEO.</p>
+    </div>
+    <div class="experience-item">
+      <p class="job-title">Consultor de Trade Finance - Silicon Valley Global PH Inc.</p>
+      <p class="company-location">Remoto, Filipinas | Maio 2025 – Atual</p>
+      <p class="job-dates">Prospecção de clientes, gestão de relacionamentos internacionais e otimização de campanhas digitais.</p>
+    </div>
+    <div class="experience-item">
+      <p class="job-title">Consultor Imobiliário Off-Market - Imoveis4all</p>
+      <p class="company-location">Remoto, Portugal | Março 2025 – Atual</p>
+      <p class="job-dates">Gestão de carteira de imóveis e coordenação de iniciativas de impacto social.</p>
+    </div>
+    <div class="experience-item">
+      <p class="job-title">Estagiário Técnico - C.R Clássico Oficina Auto</p>
+      <p class="company-location">Luanda, Angola | Junho 2024 – Atual</p>
+      <p class="job-dates">Diagnóstico e manutenção de sistemas automotivos eletromecânicos e elétricos.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contato</h2>
+    <ul class="contact-list">
+      <li>Localização: Luanda, Angola</li>
+      <li>Telefone: +244 926 788 872 / +244 952 229 447</li>
+      <li>Email: <a href="mailto:000fernandosalvador111@gmail.com">000fernandosalvador111@gmail.com</a></li>
+      <li>LinkedIn: <a href="https://linkedin.com/in/fernando-liazar-luemba-salvador-b29428234" target="_blank" rel="noopener">linkedin.com/in/fernando-liazar-luemba-salvador-b29428234</a></li>
+      <li>Redes Sociais: TikTok, Facebook, Instagram - Fernando Salvador</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2025 Fernando Liazar Luemba Salvador – Todos os direitos reservados.</p>
+</footer>
+
+</body>
+</html>

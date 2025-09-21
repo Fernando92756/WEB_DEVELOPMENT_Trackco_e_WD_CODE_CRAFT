@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Responsive Landing Page - CODE CRAFT TASK 01</title>
+  <style>
+    /* Basic Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* Navigation Menu */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background-color: transparent;
+      transition: background-color 0.3s ease;
+      z-index: 1000;
+      box-shadow: none;
+    }
+
+    nav.scrolled {
+      background-color: #333;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      padding: 1rem 0;
+    }
+
+    nav ul li {
+      margin: 0 1.5rem;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-size: 1.1rem;
+      padding: 0.4rem 0.6rem;
+      border-radius: 4px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    nav ul li a:hover,
+    nav ul li a:focus {
+      color: #333;
+      background-color: #ffd700;
+    }
+
+    /* Initial menu link color before scroll */
+    nav ul li a {
+      color: #333;
+    }
+
+    nav.scrolled ul li a {
+      color: #fff;
+    }
+
+    /* Hover effect after scroll */
+    nav.scrolled ul li a:hover,
+    nav.scrolled ul li a:focus {
+      color: #333;
+      background-color: #ffd700;
+    }
+
+    /* Page content to demonstrate scrolling */
+    header {
+      height: 100vh;
+      background: linear-gradient(to right, #6a11cb, #2575fc);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 2.5rem;
+      font-weight: bold;
+    }
+
+    section {
+      padding: 4rem 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+      font-size: 1.2rem;
+      color: #444;
+    }
+
+    /* Responsive menu for mobile */
+    @media (max-width: 600px) {
+      nav ul {
+        flex-direction: column;
+        background-color: #333;
+      }
+      nav ul li {
+        margin: 0.5rem 0;
+      }
+      nav.scrolled ul {
+        background-color: #444;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="navbar">
+  <ul>
+    <li><a href="#home" tabindex="1">Home</a></li>
+    <li><a href="#about" tabindex="2">About</a></li>
+    <li><a href="#services" tabindex="3">Services</a></li>
+    <li><a href="#contact" tabindex="4">Contact</a></li>
+  </ul>
+</nav>
+
+<header id="home">
+  Interactive Navigation Menu
+</header>
+
+<section id="about">
+  <h2>About Us</h2>
+  <p>This is a sample responsive landing page demonstrating an interactive fixed navigation menu. The menu changes its background color on scroll and menu items change color on hover.</p>
+</section>
+
+<section id="services">
+  <h2>Services</h2>
+  <p>Designed to be user-friendly and fully responsive across devices.</p>
+</section>
+
+<section id="contact">
+  <h2>Contact Us</h2>
+  <p>Contact body content goes here.</p>
+</section>
+
+<script>
+  // JavaScript for scroll effect on navbar
+  const navbar = document.getElementById('navbar');
+
+  window.addEventListener('scroll', () => {
+    if(window.scrollY > 50) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+</script>
+
+</body>
+</html>
